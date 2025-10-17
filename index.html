@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rápidos & Sabrosos</title>
+  <style>
+    :root{
+      --accent:#ff6b35;
+      --muted:#6b7280;
+      --card:#fff;
+      --bg:#f6f7fb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:#111;
+      padding:24px;
+    }
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    nav a{color:var(--accent);text-decoration:none;margin-left:12px;font-weight:600;cursor:pointer}
+    .container{max-width:1100px;margin:20px auto;display:grid;grid-template-columns:1fr 340px;gap:28px}
+    .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .cart{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06);position:sticky;top:24px}
+    footer{text-align:center;margin-top:28px;color:var(--muted)}
+
+    /* Secciones (home / contacto) */
+    .section{display:none}
+    .section.active{display:block}
+
+    /* Form styles */
+    .form-wrap{max-width:520px;margin:0 auto;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    label{display:block;margin-top:10px;font-weight:600}
+    input{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e3e6ea}
+    button.primary{margin-top:14px;background:var(--accent);color:#fff;padding:10px;border:0;border-radius:8px;width:100%;cursor:pointer;font-weight:700}
+    button.primary:hover{opacity:0.95}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0">Rápidos & Sabrosos</h1>
+      <div style="color:var(--muted);font-size:0.95rem">Antojos rápidos y deliciosos</div>
+    </div>
+    <nav>
+      <a data-link="#home">Inicio</a>
+      <a data-link="#contact">Contáctenos</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div class="menu" aria-label="Productos">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=60" alt="Hamburguesa">
+          <h3>Hamburguesa Clásica</h3>
+          <p>Carne jugosa, queso, lechuga y salsa especial.</p>
+          <strong>$12.000</strong>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=60" alt="Perro Caliente">
+          <h3>Perro Caliente</h3>
+          <p>Salchicha especial, cebolla y salsas a elección.</p>
+          <strong>$8.500</strong>
+        </article>
+
+        <article class="card">
+          <img src="https://images.pexels.com/photos/29285462/pexels-photo-29285462.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=400&w=800" alt="Papas Locas">
+          <h3>Papas Locas</h3>
+          <p>Papas con queso, bacon y salsa picante.</p>
+          <strong>$9.000</strong>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contact" class="section" aria-label="Formulario de contacto">
+      <div class="form-wrap">
+        <h2 style="margin:0 0 8px 0;color:var(--accent)">Contáctenos</h2>
+        <p style="color:var(--muted);margin-top:0">Complete sus datos para que podamos contactarlo.</p>
+
+        <form id="contactForm">
+          <label for="nombre">Nombre completo</label>
+          <input id="nombre" name="nombre" type="text" required>
+
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" required>
+
+          <label for="direccion">Dirección</label>
+          <input id="direccion" name="direccion" type="text" required>
+
+          <button class="primary" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sidebar/carro (visible en todas las secciones) -->
+    <aside class="cart" aria-label="Carrito">
+      <h3 style="margin:0 0 8px 0">Tu Orden</h3>
+      <div id="cartContents" style="color:var(--muted)">Carrito vacío</div>
+      <div style="margin-top:12px;font-weight:700">Total: <span id="total">$0</span></div>
+    </aside>
+  </main>
+
+  <footer>
+    © 2025 Rápidos & Sabrosos
+  </footer>
+
+  <script>
+    // Navegación por hash (sin servidor)
+    function showSectionFromHash() {
+      const hash = location.hash || '#home';
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.querySelector(hash);
+      if(target) target.classList.add('active');
+      // mantener foco en el primer input si es contacto
+      if(hash === '#contact') {
+        const first = document.querySelector('#contact form input');
+        if(first) first.focus();
+      }
+    }
+
+    // Enlaces
+    document.querySelectorAll('nav a[data-link]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const dest = a.getAttribute('data-link');
+        location.hash = dest;
+      });
+    });
+
+    window.addEventListener('hashchange', showSectionFromHash);
+    // cargar sección basada en hash al iniciar
+    showSectionFromHash();
+
+    // Manejo del formulario (local)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const direccion = document.getElementById('direccion').value.trim();
+      if(!nombre || !telefono || !direccion){
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+      // Simular envío
+      alert(`Gracias ${nombre}.\nHemos registrado:\nTel: ${telefono}\nDirección: ${direccion}`);
+      this.reset();
+      // volver al home si lo prefieres:
+      location.hash = '#home';
+    });
+  </script>
+</body>
+</html>
+
+
+
